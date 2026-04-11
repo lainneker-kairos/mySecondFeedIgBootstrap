@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed de Ig con Bootstrap</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" xintegrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* no puedo hacer nada sin un poquito de css */
+        .nav-pills .nav-link.active {
+            background-color: #6c757d !important;
+        }
+        
+        .object-fit-cover {
+            object-fit: cover;
+        }
+
+        .card-icons i {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .card-icons i:hover {
+            opacity: 0.7;
+        }
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-light bg-light py-2 border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-brands fa-instagram fs-3 me-2"></i>
+                <span class="fs-5 fw-bold font-monospace">Instagram</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#modalNuevaPublicacion">
+                    Crear una nueva publicación
+                </button>
+                
+                <div class="dropdown">
+                    <button class="btn btn-secondary bg-secondary text-white border-0 dropdown-toggle" type="button" id="dropdownConfig" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownConfig">
+                        <li><a class="dropdown-item" href="#">Perfil</a></li>
+                        <li><a class="dropdown-item" href="#">Accesibilidad</a></li>
+                        <li><a class="dropdown-item" href="#">Privacidad y Datos</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#">Cerrar sesión</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Pestañas para cambiar la vista -->
+    <div class="container my-3">
+        <ul class="nav nav-pills justify-content-center gap-2" id="vistas-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active text-secondary" id="grid-tab" data-bs-toggle="pill" data-bs-target="#vista-grid" type="button" role="tab" aria-controls="vista-grid" aria-selected="true">
+                    <i class="fa-solid fa-table-cells fs-5"></i>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link text-secondary" id="feed-tab" data-bs-toggle="pill" data-bs-target="#vista-feed" type="button" role="tab" aria-controls="vista-feed" aria-selected="false">
+                    <i class="fa-solid fa-square fs-5"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="container pb-5">
+        <div class="tab-content" id="vistas-tabContent">
+            
+            <!-- vista principal con cuadrícula -->
+            <div class="tab-pane fade show active" id="vista-grid" role="tabpanel" aria-labelledby="grid-tab">
+                <div class="row g-1">
+                    <div class="col-4">
+                        <div class="ratio ratio-1x1">
+                            <img src="https://picsum.photos/id/1015/500/500" class="object-fit-cover w-100 h-100" alt="Paisaje natural">
+                        </div>
+                    </div>
+
+                    <!-- ... imagenes del grid ... -->
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1016/500/500" class="object-fit-cover w-100 h-100" alt="Cañón"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1018/500/500" class="object-fit-cover w-100 h-100" alt="Montañas"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1019/500/500" class="object-fit-cover w-100 h-100" alt="Costa"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1020/500/500" class="object-fit-cover w-100 h-100" alt="Oso"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1021/500/500" class="object-fit-cover w-100 h-100" alt="Bosque"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1022/500/500" class="object-fit-cover w-100 h-100" alt="Aurora"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1023/500/500" class="object-fit-cover w-100 h-100" alt="Bici"></div></div>
+                    <div class="col-4"><div class="ratio ratio-1x1"><img src="https://picsum.photos/id/1024/500/500" class="object-fit-cover w-100 h-100" alt="Halcón"></div></div>
+                </div>
+            </div>
+
+            <!-- vista del Feed -->
+            <div class="tab-pane fade" id="vista-feed" role="tabpanel" aria-labelledby="feed-tab">
+                <div class="d-flex flex-column align-items-center">
+                    
+                    <!-- post interacción -->
+                    <div class="card mb-4 bg-white border-light-subtle shadow-sm w-100" style="max-width: 550px;">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 pt-3">
+                            <h5 class="card-title mb-0 fs-5 fw-bold">Iteración con Loops ¡Learning!🤩</h5>
+                            <span class="text-secondary small">1/3</span>
+                        </div>
+                        <img src="https://i.imgur.com/qDcxPqH.jpeg" class="card-img-top rounded-0" alt="Publicación 1">
+                        <div class="card-body px-3 pb-3">
+
+                            <!-- awesome iconos ig -->
+                            <div class="card-icons d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex gap-3 fs-4">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </div>
+                                <div class="fs-4">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <p class="card-text fw-bold mb-1">Liked by 4GeeksAcademy, Lnkr, Web and 100,000 others</p>
+                            <p class="card-text">Aprendiendo a usar la maravillosa Bootstrap,
+                                que te ayuda a hacer algunas cosas más rápido . #4GeeksAcademy #Coding #Bootstrap</p>
+                        </div>
+                    </div>
+
+                    <!-- post 2 -->
+                    <div class="card mb-4 bg-white border-light-subtle shadow-sm w-100" style="max-width: 550px;">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 pt-3">
+                            <h5 class="card-title mb-0 fs-5 fw-bold">Aprendiendo con el profe Horacio</h5>
+                            <span class="text-secondary small">2/3</span>
+                        </div>
+                        <img src="https://i.imgur.com/XJv4l5h.jpeg" class="card-img-top rounded-0" alt="Publicación 2">
+                        <div class="card-body px-3 pb-3">
+                            <div class="card-icons d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex gap-3 fs-4">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </div>
+                                <div class="fs-4">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <p class="card-text fw-bold mb-1">Liked by 4GeeksAcademy and 2,845 others</p>
+                            <p class="card-text">El profe Horacio es uno de los mejores que tiene la Academia,
+                                porque es paciente, atento, y ha demostrado mucha vocación a través de la
+                                incondicionalidad de sus enseñanzas. Si estamos dispuestos a aprender,
+                                siempre nos da más de lo que pide la academia .</p>
+                        </div>
+                    </div>
+
+                    <!-- post 3 -->
+                    <div class="card mb-4 bg-white border-light-subtle shadow-sm w-100" style="max-width: 550px;">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 pt-3">
+                            <h5 class="card-title mb-0 fs-5 fw-bold">Learning Callback, </h5>
+                            <span class="text-secondary small">03/03</span>
+                        </div>
+                        <img src="https://i.imgur.com/QZWJumK.jpeg" class="card-img-top rounded-0" alt="Publicación 3">
+                        <div class="card-body px-3 pb-3">
+                            <div class="card-icons d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex gap-3 fs-4">
+                                    <i class="fa-regular fa-heart"></i>
+                                    <i class="fa-regular fa-comment"></i>
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </div>
+                                <div class="fs-4">
+                                    <i class="fa-regular fa-bookmark"></i>
+                                </div>
+                            </div>
+                            <p class="card-text fw-bold mb-1">112 Me gusta</p>
+                            <p class="card-text"> Aprendiendo a llamar funciones  y practicando el manejo de
+                                Bootstrap, Layouts con CSS, etc. ¡Amo programar!</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalNuevaPublicacion" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fs-5" id="modalLabel">Crear nueva publicación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <textarea class="form-control border-0 rounded-0 bg-light" rows="3" placeholder="Escribe tu descripción aquí..." style="resize: none; box-shadow: none;"></textarea>
+                    <div class="p-2 border-top">
+                        <button type="button" class="btn btn-outline-secondary btn-sm p-2 bg-white">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm p-2 bg-white ms-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success">Publicar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
